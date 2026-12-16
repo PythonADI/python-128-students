@@ -1,0 +1,18 @@
+# Python 128: AI-Assisted Development
+
+Student materials for the course. You don't need any programming experience.
+
+**The one rule:** use the agent for anything, but be able to explain every line you hand in.
+
+## Start here
+
+1. **Before Workshop 1:** follow the [setup guide](workshop-01/setup-guide.md). It takes 30 to 45 minutes.
+2. **During Workshop 1:** work through the [lab](workshop-01/lab.md).
+
+## Workshops
+
+| # | Title | Materials |
+|---|---|---|
+| 1 | Your first program with an agent | [Setup guide](workshop-01/setup-guide.md) · [Lab](workshop-01/lab.md) |
+
+New materials are added here as the course goes on.
