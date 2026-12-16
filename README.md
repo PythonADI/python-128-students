@@ -8,11 +8,12 @@ Student materials for the course. You don't need any programming experience.
 
 1. **Before Workshop 1:** follow the [setup guide](workshop-01/setup-guide.md). It takes 30 to 45 minutes.
 2. **During Workshop 1:** work through the [lab](workshop-01/lab.md).
+3. **After Workshop 1:** do [Homework 1](workshop-01/homework-01.md).
 
 ## Workshops
 
 | # | Title | Materials |
 |---|---|---|
-| 1 | Your first program with an agent | [Setup guide](workshop-01/setup-guide.md) · [Lab](workshop-01/lab.md) |
+| 1 | Your first program with an agent | [Setup guide](workshop-01/setup-guide.md) · [Lab](workshop-01/lab.md) · [Homework 1](workshop-01/homework-01.md) |
 
 New materials are added here as the course goes on.
