@@ -110,7 +110,7 @@
         <div class="rule r" style="--d:.16s"></div>
         <div class="subline r" style="--d:.22s">Values, variables, and teaching a program to choose.</div>
       </div>
-      <div class="foot"><span class="motif">&gt;&gt;&gt; age &gt;= 18</span><span>Workshop 02</span></div>
+      <div class="foot"><span class="motif">&gt;&gt;&gt; age &gt;= 12</span><span>Workshop 02</span></div>
     </section>
 
     <!-- 02 LAST TIME -->
@@ -310,8 +310,8 @@ price = 10
         <h1 class="h-md r" style="--d:0s">A comparison is a question.</h1>
         <p class="lead r" style="--d:.08s; margin-top:14px">With <code>age = 15</code>:</p>
         <div class="mtab">
-          <div class="mrow r" style="--d:.10s"><span>age &gt; 18</span><span class="ar">→</span><span class="re"><span>False</span><span class="rc">more than</span></span></div>
-          <div class="mrow r" style="--d:.13s"><span>age &lt; 18</span><span class="ar">→</span><span class="re"><span>True</span><span class="rc">less than</span></span></div>
+          <div class="mrow r" style="--d:.10s"><span>age &gt; 12</span><span class="ar">→</span><span class="re"><span>True</span><span class="rc">more than</span></span></div>
+          <div class="mrow r" style="--d:.13s"><span>age &lt; 12</span><span class="ar">→</span><span class="re"><span>False</span><span class="rc">less than</span></span></div>
           <div class="mrow r" style="--d:.16s"><span>age &gt;= 15</span><span class="ar">→</span><span class="re"><span>True</span><span class="rc">more or equal</span></span></div>
           <div class="mrow r" style="--d:.19s"><span>age == 15</span><span class="ar">→</span><span class="re"><span>True</span><span class="rc">equal?</span></span></div>
           <div class="mrow r" style="--d:.22s"><span>age != 15</span><span class="ar">→</span><span class="re"><span>False</span><span class="rc">not equal?</span></span></div>
@@ -327,19 +327,19 @@ price = 10
       <div class="body">
         <h1 class="h-md r" style="--d:0s">The program chooses.</h1>
         <div class="two">
-          <div class="code r" style="--d:.12s"><span class="com"># Can this person watch an 18+ film?</span>
-age = 15
+          <div class="code r" style="--d:.12s"><span class="com"># Can this person come to the film alone?</span>
+age = 10
 
-<span class="kw">if</span> age &gt;= 18:
+<span class="kw">if</span> age &gt;= 12:
     <span class="kw">print</span>(<span class="str">"Enjoy the film!"</span>)
 <span class="kw">else</span>:
-    <span class="kw">print</span>(<span class="str">"Adults only, sorry."</span>)
+    <span class="kw">print</span>(<span class="str">"Please come with an adult."</span>)
 
 <span class="kw">print</span>(<span class="str">"Thank you for visiting."</span>)</div>
           <div class="r" style="--d:.24s">
-            <div class="out"><div class="ol">[ output, age = 15 ]</div><div class="ov">Adults only, sorry.
+            <div class="out"><div class="ol">[ output, age = 10 ]</div><div class="ov">Please come with an adult.
 Thank you for visiting.</div></div>
-            <div class="out"><div class="ol">[ output, age = 40 ]</div><div class="ov">Enjoy the film!
+            <div class="out"><div class="ol">[ output, age = 14 ]</div><div class="ov">Enjoy the film!
 Thank you for visiting.</div></div>
           </div>
         </div>
@@ -408,7 +408,7 @@ age = <span class="kw">int</span>(age_text)   <span class="com"># "30" becomes 3
           <div class="out r" style="--d:.22s"><div class="ol">[ type 30 ]</div><div class="ov">works: 30 is a whole number</div></div>
           <div class="out err r" style="--d:.28s"><div class="ol">[ type twelve ]</div><div class="ov">ValueError</div></div>
         </div>
-        <p class="note r" style="--d:.36s"><code>int()</code> turns text into a whole number, so you can compare it with 18. It can't read words. Handling that comes in a later workshop.</p>
+        <p class="note r" style="--d:.36s"><code>int()</code> turns text into a whole number, so you can compare it with a number. It can't read words. Handling that comes in a later workshop.</p>
       </div>
       <div class="foot"><span>Python · Workshop 02</span><span>input + int</span></div>
     </section>

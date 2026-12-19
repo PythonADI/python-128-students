@@ -118,8 +118,8 @@ Back in interactive mode (`python3`), guess first:
 
 ```python
 age = 15
-age > 18
-age < 18
+age > 12
+age < 12
 age == 15
 age != 15
 age >= 15
@@ -129,31 +129,31 @@ age >= 15
 1. `age = 15` showed nothing, but `age == 15` showed `True`. What is the difference between `=` and `==`?
 2. Why is `"Ana" == "ana"` False?
 
-✅ Check: you can read `age >= 18` out loud as a question.
+✅ Check: you can read `age >= 12` out loud as a question.
 
 ### Step 4. Your first decision
 
 Create `cinema.py` and type:
 
 ```python
-# Can this person watch an 18+ film?
-age = 15
+# Can this person come to the film alone?
+age = 10
 
-if age >= 18:
+if age >= 12:
     print("Enjoy the film!")
 else:
-    print("Sorry, this film is for adults only.")
+    print("Please come with an adult.")
 
 print("Thank you for visiting.")
 ```
 
-Run it. Then change `age` to 18, then to 40, and run it each time.
+Run it. Then change `age` to 12, then to 14, and run it each time.
 
 1. Why are the two `print` lines under `if` and `else` pushed to the right?
 2. Delete the spaces before `print("Enjoy the film!")` and run it. What happens? Put them back.
 3. Why does `Thank you for visiting.` print every time?
 
-✅ Check: the program gives the right answer for 15, 18 and 40.
+✅ Check: the program gives the right answer for 10, 12 and 14.
 
 ### Step 5. More than two choices with elif
 
@@ -194,7 +194,7 @@ age_text = input("How old are you? ")
 age = int(age_text)
 ```
 
-`input()` always gives you text, even when someone types a number. `int()` turns the text into a whole number, so you can compare it with 18.
+`input()` always gives you text, even when someone types a number. `int()` turns the text into a whole number, so you can compare it with a number.
 
 Run it and type a few ages. Then type `twelve`.
 
