@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<!-- Python Workshop 02 — values, variables and decisions. Self-contained. Use ← → / Space to navigate. Same look as the Workshop 01 deck. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python · Workshop 02</title>
+<meta name="claude:search" content="An 18-slide teaching deck for a beginner Python workshop on values and types, variables, math operators, comparisons and if, elif and else, with a cinema ticket example. Black and white, large condensed headings, code boxes with output, arrow-key navigation. Lecture slides, class presentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0a; --mute:#6f6f6f; --line:#e3e3e3; --paper:#ffffff;
+    --display:'Coolvetica Compressed','Coolvetica',Anton,'Arial Narrow',sans-serif;
+    --body:'Inter',system-ui,-apple-system,sans-serif;
+    --mono:'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{height:100%}
+  body{background:var(--paper); color:var(--ink); font-family:var(--body); -webkit-font-smoothing:antialiased; overflow:hidden}
+  .viewport{position:fixed; inset:0; overflow:hidden; background:var(--paper)}
+  .stage{position:absolute; top:50%; left:50%; width:1440px; height:900px; transform-origin:center center}
+  .slide{position:absolute; inset:0; opacity:0; pointer-events:none; padding:90px 100px 110px; display:flex; flex-direction:column}
+  .slide.active{opacity:1; pointer-events:auto}
+  .head{display:flex; justify-content:space-between; align-items:flex-start}
+  .kick{font-size:15px; font-weight:600; letter-spacing:.16em; text-transform:uppercase}
+  .kick .b{color:var(--mute)}
+  .num{font-family:var(--display); font-size:30px; letter-spacing:.04em; color:var(--mute); line-height:1}
+  .foot{position:absolute; left:100px; right:100px; bottom:54px; border-top:1px solid var(--line); padding-top:16px;
+        display:flex; justify-content:space-between; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute)}
+  .body{flex:1; display:flex; flex-direction:column; justify-content:center}
+  h1{font-family:var(--display); font-weight:400; text-transform:uppercase; line-height:.92; letter-spacing:.005em}
+  .h-xl{font-size:108px} .h-lg{font-size:84px} .h-md{font-size:64px}
+  .lead{font-size:27px; line-height:1.5; color:#222; max-width:62ch}
+  .hl{color:var(--ink); font-weight:600}
+  .mut{color:var(--mute)}
+  @keyframes rise{from{opacity:0; transform:translateY(22px)} to{opacity:1; transform:none}}
+  .slide .r{opacity:0}
+  .slide.active .r{animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:var(--d,0s)}
+  @media (prefers-reduced-motion: reduce){ .slide .r{opacity:1} .slide.active .r{animation:none} }
+  .title-wrap{display:flex; flex-direction:column; justify-content:center; height:100%}
+  .title-wrap .kick{margin-bottom:40px}
+  .py{font-family:var(--display); font-size:280px; line-height:.9; letter-spacing:.01em}
+  .rule{height:2px; background:var(--ink); margin:30px 0}
+  .subline{font-size:30px; color:#222; font-weight:500}
+  .motif{font-family:var(--mono); font-size:22px; color:var(--mute); text-transform:none; letter-spacing:0}
+  .steps{display:flex; gap:22px; margin-top:44px}
+  .step{flex:1; border:1.5px solid var(--ink); padding:28px 26px; min-height:150px}
+  .step .n{font-family:var(--display); font-size:40px; line-height:1}
+  .step .t{font-size:22px; font-weight:600; margin-top:14px}
+  .step .d{font-size:16px; color:var(--mute); margin-top:6px; line-height:1.45}
+  .arrow{align-self:center; font-size:30px; color:var(--mute)}
+  .cols2{display:grid; grid-template-columns:1fr 1fr; margin-top:36px; border:1.5px solid var(--ink)}
+  .cols2 .c{padding:28px 34px}
+  .cols2 .c:first-child{border-right:1.5px solid var(--ink)}
+  .lbl{font-size:14px; letter-spacing:.16em; text-transform:uppercase; color:var(--mute); margin-bottom:14px}
+  .cols2 ul{list-style:none}
+  .cols2 li{font-size:23px; line-height:1.75; padding-left:26px; position:relative}
+  .cols2 li::before{content:"—"; position:absolute; left:0; color:var(--mute)}
+  .cols2 code, .lead code, .note code, .step code{font-family:var(--mono); font-size:.92em}
+  .grid4{display:grid; grid-template-columns:repeat(4,1fr); margin-top:40px; border-top:1.5px solid var(--ink); border-left:1.5px solid var(--ink)}
+  .cell{border-right:1.5px solid var(--ink); border-bottom:1.5px solid var(--ink); padding:26px 24px; min-height:210px}
+  .cell .ct{font-size:20px; font-weight:700; letter-spacing:.04em}
+  .cell .cv{font-family:var(--mono); font-size:30px; margin-top:18px; line-height:1.35}
+  .cell .cd{font-size:16px; color:var(--mute); margin-top:12px; line-height:1.45}
+  .code{font-family:var(--mono); border:1.5px solid var(--ink); padding:28px 38px; font-size:26px; line-height:1.65; white-space:pre}
+  .code .kw{font-weight:700} .code .com{color:var(--mute)}
+  .out{margin-top:20px; border-left:3px solid var(--ink); padding:12px 0 12px 22px}
+  .out .ol{font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--mute); margin-bottom:8px}
+  .out .ov{font-family:var(--mono); font-size:25px; line-height:1.5; white-space:pre}
+  .out.err .ov{font-weight:600}
+  .note{font-size:22px; color:#222; margin-top:24px; line-height:1.55; max-width:80ch}
+  .two{display:grid; grid-template-columns:1.1fr .9fr; gap:54px; align-items:center; margin-top:26px}
+  .mtab{border:1.5px solid var(--ink); margin-top:24px}
+  .mrow{display:grid; grid-template-columns:1fr 56px 1fr; align-items:center; padding:12px 34px; border-bottom:1px solid var(--line); font-family:var(--mono); font-size:25px}
+  .mrow:last-child{border-bottom:0}
+  .mrow .ar{color:var(--mute); text-align:center}
+  .mrow .re{display:flex; justify-content:space-between; align-items:center}
+  .mrow .rc{font-size:16px; color:var(--mute); font-family:var(--body); letter-spacing:.04em}
+  .vbox-row{display:flex; gap:22px; align-items:center}
+  .vbox{border:1.5px solid var(--ink); min-width:200px}
+  .vbox .vl{font-size:14px; letter-spacing:.14em; text-transform:uppercase; padding:12px 20px; border-bottom:1.5px solid var(--ink); color:var(--mute)}
+  .vbox .vv{font-family:var(--mono); font-size:34px; padding:22px 20px}
+  .recap{list-style:none; margin-top:30px}
+  .recap li{font-size:27px; line-height:1.4; padding:18px 0; border-bottom:1px solid var(--line); display:flex; gap:20px}
+  .recap li:first-child{border-top:1px solid var(--line)}
+  .recap .rn{font-family:var(--display); font-size:30px; color:var(--mute); min-width:44px}
+  .teaser{margin-top:30px; font-size:23px}
+  .end-q{font-family:var(--display); font-size:200px; line-height:.9}
+  .q{font-family:var(--display); font-size:44px; text-transform:uppercase; margin-top:26px}
+  .ui{position:fixed; left:0; right:0; bottom:0; height:46px; display:flex; align-items:center; gap:18px; padding:0 20px; z-index:50; pointer-events:none}
+  .ui .prog-track{flex:1; height:2px; background:var(--line)}
+  .ui .prog{height:2px; background:var(--ink); width:0; transition:width .4s ease}
+  .ui .count{font-family:var(--mono); font-size:13px; color:var(--mute); letter-spacing:.1em}
+  .ui .btns{display:flex; gap:8px; pointer-events:auto}
+  .ui button{font-family:var(--body); font-size:16px; width:34px; height:30px; border:1px solid var(--ink); background:#fff; color:var(--ink); cursor:pointer; line-height:1}
+  .ui button:hover,.ui button:focus-visible{background:var(--ink); color:#fff}
+  .hint{position:fixed; bottom:60px; right:24px; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--mute); z-index:50; transition:opacity .6s; pointer-events:none}
+</style>
+</head>
+<body>
+<div class="viewport">
+  <div class="stage" id="stage">
+    <!-- 01 TITLE -->
+    <section class="slide" id="s-title">
+      <div class="title-wrap">
+        <div class="kick r" style="--d:0s">[ PYTHON <span class="b">·</span> WORKSHOP 02 ]</div>
+        <div class="py r" style="--d:.08s">DECISIONS</div>
+        <div class="rule r" style="--d:.16s"></div>
+        <div class="subline r" style="--d:.22s">Values, variables, and teaching a program to choose.</div>
+      </div>
+      <div class="foot"><span class="motif">&gt;&gt;&gt; age &gt;= 12</span><span>Workshop 02</span></div>
+    </section>
+
+    <!-- 02 LAST TIME -->
+    <section class="slide">
+      <div class="head"><div class="kick">[ LAST TIME ]</div><div class="num">02</div></div>
+      <div class="body">
+        <h1 class="h-lg r" style="--d:0s">You already wrote Python.</h1>
+        <ul class="recap">
+          <li class="r" style="--d:.12s"><span class="rn">01</span><span><span class="hl">print()</span> puts things on the screen.</span></li>
+          <li class="r" style="--d:.18s"><span class="rn">02</span><span><span class="hl">Math</span>: Python is a calculator that never gets tired.</span></li>
+          <li class="r" style="--d:.24s"><span class="rn">03</span><span>The agent built a <span class="hl">guessing game</span>, and you read it.</span></li>
+        </ul>
+        <p class="teaser r" style="--d:.34s"><span class="mut">Homework 1: who uploaded it to GitHub? Who got stuck, and where?</span></p>
+      </div>
+      <div class="foot"><span>Python · Workshop 02</span><span>Last time</span></div>
+    </section>
+
+    <!-- 03 TODAY -->
+    <section class="slide">
+      <div class="head"><div class="kick">[ TODAY ]</div><div class="num">03</div></div>
+      <div class="body">
+        <h1 class="h-lg r" style="--d:0s">Three ideas.<br>Slowly. By hand.</h1>
+        <div class="steps">
+          <div class="step r" style="--d:.14s"><div class="n">01</div><div class="t">Values</div><div class="d">The pieces of data a program works with, and their types.</div></div>
+          <div class="arrow r" style="--d:.20s">→</div>
+          <div class="step r" style="--d:.24s"><div class="n">02</div><div class="t">Variables</div><div class="d">Names for values, so you can use them again and change them.</div></div>
+          <div class="arrow r" style="--d:.30s">→</div>
+          <div class="step r" style="--d:.34s"><div class="n">03</div><div class="t">Decisions</div><div class="d"><code>if</code>, <code>elif</code>, <code>else</code>: the program picks what to do.</div></div>
+        </div>
+        <p class="note r" style="--d:.42s">Today you type the code yourself. The agent only <span class="hl">explains and checks</span>.</p>
+      </div>
+      <div class="foot"><span>Python · Workshop 02</span><span>Today</span></div>
+    </section>
+
+    <!-- 04 VALUES -->
+    <section class="slide">
+      <div class="head"><div class="kick">[ 01 <span class="b">·</span> VALUES ]</div><div class="num">04</div></div>
+      <div class="body">
+        <h1 class="h-md r" style="--d:0s">Every value has a type.</h1>
+        <div class="grid4">
+          <div class="cell r" style="--d:.10s"><div class="ct">[INT]</div><div class="cv">7<br>-3<br>2026</div><div class="cd">A whole number.</div></div>
+          <div class="cell r" style="--d:.16s"><div class="ct">[FLOAT]</div><div class="cv">2.5<br>0.1<br>-7.0</div><div class="cd">A number with a decimal point.</div></div>
+          <div class="cell r" style="--d:.22s"><div class="ct">[STR]</div><div class="cv">"Nino"<br>"hello"<br>"5"</div><div class="cd">Text. Always in quotes.</div></div>
+          <div class="cell r" style="--d:.28s"><div class="ct">[BOOL]</div><div class="cv">True<br>False</div><div class="cd">Yes or no. Only these two.</div></div>
+        </div>
+        <p class="note r" style="--d:.36s">Not sure what something is? Ask Python: <span class="hl"><code>type(2.5)</code></span> gives <code>&lt;class 'float'&gt;</code>.</p>
+      </div>
+      <div class="foot"><span>Python · Workshop 02</span><span>Types</span></div>
+    </section>
+
+    <!-- 05 5 vs "5" -->
+    <section class="slide">
+      <div class="head"><div class="kick">[ 01 <span class="b">·</span> VALUES ]</div><div class="num">05</div></div>
+      <div class="body">
+        <h1 class="h-md r" style="--d:0s">5 is not "5".</h1>
+        <div class="two">
+          <div class="r" style="--d:.12s">
+            <div class="code">5 + 5
+<span class="str">"5"</span> + <span class="str">"5"</span>
+<span class="str">"ha"</span> * 3
+5 + <span class="str">"5"</span></div>
+          </div>
+          <div class="r" style="--d:.22s">
+            <div class="out"><div class="ol">[ output ]</div><div class="ov">10
+'55'
+'hahaha'</div></div>
+            <div class="out err"><div class="ol">[ error ]</div><div class="ov">TypeError</div></div>
+          </div>
+        </div>
+        <p class="note r" style="--d:.32s">Numbers add. Text <span class="hl">joins</span>. Mixing them is an error. <span class="hl">Errors are normal</span>: read the last line, it tells you what went wrong.</p>
+      </div>
+      <div class="foot"><span>Python · Workshop 02</span><span>Number or text</span></div>
+    </section>
+
+    <!-- 06 MATH -->
+    <section class="slide">
+      <div class="head"><div class="kick">[ 01 <span class="b">·</span> MATH ]</div><div class="num">06</div></div>
+      <div class="body">
+        <h1 class="h-md r" style="--d:0s">Seven operators.</h1>
+        <div class="mtab">
+          <div class="mrow r" style="--d:.08s"><span>7 + 2</span><span class="ar">→</span><span class="re"><span>9</span><span class="rc">add</span></span></div>
+          <div class="mrow r" style="--d:.11s"><span>7 - 2</span><span class="ar">→</span><span class="re"><span>5</span><span class="rc">subtract</span></span></div>
+          <div class="mrow r" style="--d:.14s"><span>7 * 2</span><span class="ar">→</span><span class="re"><span>14</span><span class="rc">multiply</span></span></div>
+          <div class="mrow r" style="--d:.17s"><span>7 / 2</span><span class="ar">→</span><span class="re"><span>3.5</span><span class="rc">divide (always a float)</span></span></div>
+          <div class="mrow r" style="--d:.20s"><span>7 // 2</span><span class="ar">→</span><span class="re"><span>3</span><span class="rc">divide, keep the whole part</span></span></div>
+          <div class="mrow r" style="--d:.23s"><span>7 % 2</span><span class="ar">→</span><span class="re"><span>1</span><span class="rc">remainder</span></span></div>
+          <div class="mrow r" style="--d:.26s"><span>7 ** 2</span><span class="ar">→</span><span class="re"><span>49</span><span class="rc">power</span></span></div>
+        </div>
+        <p class="note r" style="--d:.32s">Four friends split 90 lari: <code>90 // 4</code> is 22 each, and <code>90 % 4</code> is the 2 lari left over.</p>
+      </div>
+      <div class="foot"><span>Python · Workshop 02</span><span>Math</span></div>
+    </section>
+
+    <!-- 07 VARIABLES -->
+    <section class="slide">
+      <div class="head"><div class="kick">[ 02 <span class="b">·</span> VARIABLES ]</div><div class="num">07</div></div>
+      <div class="body" style="flex-direction:row; gap:54px; align-items:center">
+        <div style="flex:1.15">
+          <h1 class="h-md r" style="--d:0s; margin-bottom:24px">A name for a value.</h1>
+          <div class="code r" style="--d:.12s">name = <span class="str">"Nino"</span>
+age = 19
+height = 1.68
+likes_python = <span class="kw">True</span>
+
+<span class="kw">print</span>(name, <span class="str">"is"</span>, age)</div>
+          <div class="out r" style="--d:.2s"><div class="ol">[ output ]</div><div class="ov">Nino is 19</div></div>
+        </div>
+        <div style="flex:.85">
+          <div class="vbox-row" style="flex-direction:column; align-items:stretch">
+            <div class="vbox r" style="--d:.24s"><div class="vl">[ name ]</div><div class="vv">"Nino"</div></div>
+            <div class="vbox r" style="--d:.30s"><div class="vl">[ age ]</div><div class="vv">19</div></div>
+          </div>
+          <p class="note r" style="--d:.38s"><span class="hl">=</span> means: put the value on the right into the name on the left.</p>
+        </div>
+      </div>
+      <div class="foot"><span>Python · Workshop 02</span><span>Variables</span></div>
+    </section>
+
+    <!-- 08 CHANGE -->
+    <section class="slide">
+      <div class="head"><div class="kick">[ 02 <span class="b">·</span> VARIABLES ]</div><div class="num">08</div></div>
+      <div class="body">
+        <h1 class="h-md r" style="--d:0s">Variables can change.</h1>
+        <div class="two">
+          <div class="code r" style="--d:.12s">age = 19
+age = age + 1   <span class="com"># a birthday</span>
+<span class="kw">print</span>(age)</div>
+          <div class="vbox-row r" style="--d:.22s">
+            <div class="vbox"><div class="vl">[ age ] before</div><div class="vv">19</div></div>
+            <div class="arrow">→</div>
+            <div class="vbox"><div class="vl">[ age ] after</div><div class="vv">20</div></div>
+          </div>
+        </div>
+        <p class="note r" style="--d:.32s">Read it right to left: take <code>age</code>, add 1, put the result back into <code>age</code>.</p>
+        <p class="note r" style="--d:.38s"><span class="hl">#</span> starts a <span class="hl">comment</span>. Python skips it. It is a note for people.</p>
+      </div>
+      <div class="foot"><span>Python · Workshop 02</span><span>Changing a variable</span></div>
+    </section>
+
+    <!-- 09 PUZZLE -->
+    <section class="slide">
+      <div class="head"><div class="kick">[ PUZZLE ]</div><div class="num">09</div></div>
+      <div class="body">
+        <h1 class="h-md r" style="--d:0s">What does this print?</h1>
+        <div class="two">
+          <div class="code r" style="--d:.12s; font-size:24px">price = 12
+quantity = 3
+total = price * quantity
+<span class="kw">print</span>(<span class="str">"Total:"</span>, total)
+
+price = 10
+<span class="kw">print</span>(<span class="str">"Total:"</span>, total)
+<span class="kw">print</span>(<span class="str">"New total:"</span>, price * quantity)</div>
+          <div class="r" style="--d:.24s">
+            <p class="lead">Guess first. Write it down.</p>
+            <p class="lead mut" style="margin-top:20px">Then: we changed the price. Why didn't the second total change?</p>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Python · Workshop 02</span><span>Puzzle</span></div>
+    </section>
+
+    <!-- 10 NAMES -->
+    <section class="slide">
+      <div class="head"><div class="kick">[ 02 <span class="b">·</span> NAMING ]</div><div class="num">10</div></div>
+      <div class="body">
+        <h1 class="h-md r" style="--d:0s">Good names, bad names.</h1>
+        <div class="cols2">
+          <div class="c r" style="--d:.14s">
+            <div class="lbl">[ Works ]</div>
+            <ul>
+              <li><code>ticket_price</code></li>
+              <li><code>age</code></li>
+              <li><code>player2</code></li>
+              <li><code>likes_python</code></li>
+            </ul>
+          </div>
+          <div class="c r" style="--d:.22s">
+            <div class="lbl">[ Breaks or confuses ]</div>
+            <ul>
+              <li><code>2nd_place</code> <span class="mut">can't start with a number</span></li>
+              <li><code>ticket price</code> <span class="mut">no spaces</span></li>
+              <li><code>Name</code> <span class="mut">is not</span> <code>name</code></li>
+              <li><code>x</code> <span class="mut">says nothing</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="note r" style="--d:.32s">Our rule: <span class="hl">snake_case</span>. Small letters, words joined with <code>_</code>, and the name says what it holds.</p>
+      </div>
+      <div class="foot"><span>Python · Workshop 02</span><span>snake_case</span></div>
+    </section>
+
+    <!-- 11 COMPARISONS -->
+    <section class="slide">
+      <div class="head"><div class="kick">[ 03 <span class="b">·</span> QUESTIONS ]</div><div class="num">11</div></div>
+      <div class="body">
+        <h1 class="h-md r" style="--d:0s">A comparison is a question.</h1>
+        <p class="lead r" style="--d:.08s; margin-top:14px">With <code>age = 15</code>:</p>
+        <div class="mtab">
+          <div class="mrow r" style="--d:.10s"><span>age &gt; 12</span><span class="ar">→</span><span class="re"><span>True</span><span class="rc">more than</span></span></div>
+          <div class="mrow r" style="--d:.13s"><span>age &lt; 12</span><span class="ar">→</span><span class="re"><span>False</span><span class="rc">less than</span></span></div>
+          <div class="mrow r" style="--d:.16s"><span>age &gt;= 15</span><span class="ar">→</span><span class="re"><span>True</span><span class="rc">more or equal</span></span></div>
+          <div class="mrow r" style="--d:.19s"><span>age == 15</span><span class="ar">→</span><span class="re"><span>True</span><span class="rc">equal?</span></span></div>
+          <div class="mrow r" style="--d:.22s"><span>age != 15</span><span class="ar">→</span><span class="re"><span>False</span><span class="rc">not equal?</span></span></div>
+        </div>
+        <p class="note r" style="--d:.30s"><span class="hl">=</span> puts a value in a variable. <span class="hl">==</span> asks whether two values are equal. The answer is always a <span class="hl">bool</span>.</p>
+      </div>
+      <div class="foot"><span>Python · Workshop 02</span><span>Comparisons</span></div>
+    </section>
+
+    <!-- 12 IF ELSE -->
+    <section class="slide">
+      <div class="head"><div class="kick">[ 03 <span class="b">·</span> IF / ELSE ]</div><div class="num">12</div></div>
+      <div class="body">
+        <h1 class="h-md r" style="--d:0s">The program chooses.</h1>
+        <div class="two">
+          <div class="code r" style="--d:.12s"><span class="com"># Can this person come to the film alone?</span>
+age = 10
+
+<span class="kw">if</span> age &gt;= 12:
+    <span class="kw">print</span>(<span class="str">"Enjoy the film!"</span>)
+<span class="kw">else</span>:
+    <span class="kw">print</span>(<span class="str">"Please come with an adult."</span>)
+
+<span class="kw">print</span>(<span class="str">"Thank you for visiting."</span>)</div>
+          <div class="r" style="--d:.24s">
+            <div class="out"><div class="ol">[ output, age = 10 ]</div><div class="ov">Please come with an adult.
+Thank you for visiting.</div></div>
+            <div class="out"><div class="ol">[ output, age = 14 ]</div><div class="ov">Enjoy the film!
+Thank you for visiting.</div></div>
+          </div>
+        </div>
+        <p class="note r" style="--d:.34s">The <span class="hl">colon</span> opens a block. The <span class="hl">4 spaces</span> say which lines belong to it. The last line has no spaces, so it always runs.</p>
+      </div>
+      <div class="foot"><span>Python · Workshop 02</span><span>if / else</span></div>
+    </section>
+
+    <!-- 13 ELIF -->
+    <section class="slide">
+      <div class="head"><div class="kick">[ 03 <span class="b">·</span> ELIF ]</div><div class="num">13</div></div>
+      <div class="body">
+        <h1 class="h-md r" style="--d:0s">More than two choices.</h1>
+        <div class="two">
+          <div class="code r" style="--d:.12s; font-size:24px"><span class="kw">if</span> age &lt; 6:
+    <span class="kw">print</span>(<span class="str">"Free"</span>)
+<span class="kw">elif</span> age &lt; 18:
+    <span class="kw">print</span>(<span class="str">"5 lari"</span>)
+<span class="kw">elif</span> age &lt; 65:
+    <span class="kw">print</span>(<span class="str">"10 lari"</span>)
+<span class="kw">else</span>:
+    <span class="kw">print</span>(<span class="str">"4 lari"</span>)</div>
+          <div class="r" style="--d:.24s">
+            <div class="mtab" style="margin-top:0">
+              <div class="mrow"><span>age = 3</span><span class="ar">→</span><span>Free</span></div>
+              <div class="mrow"><span>age = 12</span><span class="ar">→</span><span>5 lari</span></div>
+              <div class="mrow"><span>age = 30</span><span class="ar">→</span><span>10 lari</span></div>
+              <div class="mrow"><span>age = 70</span><span class="ar">→</span><span>4 lari</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="note r" style="--d:.34s">Python checks from the <span class="hl">top</span>. The <span class="hl">first True wins</span>, and the rest is skipped. <code>else</code> runs only if nothing above was True.</p>
+      </div>
+      <div class="foot"><span>Python · Workshop 02</span><span>elif</span></div>
+    </section>
+
+    <!-- 14 ORDER -->
+    <section class="slide">
+      <div class="head"><div class="kick">[ 03 <span class="b">·</span> ORDER MATTERS ]</div><div class="num">14</div></div>
+      <div class="body">
+        <h1 class="h-md r" style="--d:0s">Swap two lines. What breaks?</h1>
+        <div class="two">
+          <div class="code r" style="--d:.12s">age = 3
+
+<span class="kw">if</span> age &lt; 18:
+    <span class="kw">print</span>(<span class="str">"5 lari"</span>)
+<span class="kw">elif</span> age &lt; 6:
+    <span class="kw">print</span>(<span class="str">"Free"</span>)</div>
+          <div class="r" style="--d:.24s">
+            <p class="lead">A 3-year-old is under 18 <span class="hl">and</span> under 6.</p>
+            <p class="lead mut" style="margin-top:20px">Which line runs? Why does the free ticket never happen?</p>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Python · Workshop 02</span><span>First True wins</span></div>
+    </section>
+
+    <!-- 15 INPUT -->
+    <section class="slide">
+      <div class="head"><div class="kick">[ ASKING THE USER ]</div><div class="num">15</div></div>
+      <div class="body">
+        <h1 class="h-md r" style="--d:0s">input() always gives text.</h1>
+        <div class="code r" style="--d:.12s">age_text = <span class="kw">input</span>(<span class="str">"How old are you? "</span>)
+age = <span class="kw">int</span>(age_text)   <span class="com"># "30" becomes 30</span></div>
+        <div class="two" style="margin-top:20px">
+          <div class="out r" style="--d:.22s"><div class="ol">[ type 30 ]</div><div class="ov">works: 30 is a whole number</div></div>
+          <div class="out err r" style="--d:.28s"><div class="ol">[ type twelve ]</div><div class="ov">ValueError</div></div>
+        </div>
+        <p class="note r" style="--d:.36s"><code>int()</code> turns text into a whole number, so you can compare it with a number. It can't read words. Handling that comes in a later workshop.</p>
+      </div>
+      <div class="foot"><span>Python · Workshop 02</span><span>input + int</span></div>
+    </section>
+
+    <!-- 16 LAB -->
+    <section class="slide">
+      <div class="head"><div class="kick">[ LAB ]</div><div class="num">16</div></div>
+      <div class="body">
+        <h1 class="h-lg r" style="--d:0s">Build the cinema.</h1>
+        <div class="steps">
+          <div class="step r" style="--d:.12s"><div class="n">01</div><div class="t">Values</div><div class="d">Types and math in interactive mode.</div></div>
+          <div class="step r" style="--d:.18s"><div class="n">02</div><div class="t">Variables</div><div class="d"><code>variables.py</code>, typed by hand.</div></div>
+          <div class="step r" style="--d:.24s"><div class="n">03</div><div class="t">Decide</div><div class="d"><code>cinema.py</code> and <code>tickets.py</code>.</div></div>
+          <div class="step r" style="--d:.30s"><div class="n">04</div><div class="t">Check</div><div class="d">The agent explains and checks. You fix it.</div></div>
+        </div>
+        <p class="note r" style="--d:.38s">Everything is in <span class="hl">python-128-students</span>, in the folder <span class="hl">workshop-02</span>, in the file <span class="hl">lab.md</span>.</p>
+      </div>
+      <div class="foot"><span>Python · Workshop 02</span><span>Lab</span></div>
+    </section>
+
+    <!-- 17 RECAP -->
+    <section class="slide">
+      <div class="head"><div class="kick">[ RECAP ]</div><div class="num">17</div></div>
+      <div class="body">
+        <h1 class="h-lg r" style="--d:0s">Today you…</h1>
+        <ul class="recap">
+          <li class="r" style="--d:.12s"><span class="rn">01</span><span>Met the four types: <span class="hl">int · float · str · bool</span>.</span></li>
+          <li class="r" style="--d:.18s"><span class="rn">02</span><span>Stored and changed values in <span class="hl">variables</span>.</span></li>
+          <li class="r" style="--d:.24s"><span class="rn">03</span><span>Made a program choose with <span class="hl">if · elif · else</span>.</span></li>
+        </ul>
+        <p class="teaser r" style="--d:.34s"><span class="hl">Homework 2 is in the same folder.</span><br><span class="mut">[WORKSHOP 03] — lists, and loops that repeat.</span></p>
+      </div>
+      <div class="foot"><span>Python · Workshop 02</span><span>Recap</span></div>
+    </section>
+
+    <!-- 18 END -->
+    <section class="slide" id="s-end">
+      <div class="body" style="justify-content:center">
+        <div class="kick r" style="--d:0s; margin-bottom:30px">[ END <span class="b">·</span> WORKSHOP 02 ]</div>
+        <div class="end-q r" style="--d:.08s">QUESTIONS?</div>
+        <div class="rule r" style="--d:.16s"></div>
+      </div>
+      <div class="foot"><span class="motif">&gt;&gt;&gt; print("see you next time")</span><span>Python · Workshop 02</span></div>
+    </section>
+  </div>
+</div>
+<div class="ui">
+  <span class="count" id="count">01 / 18</span>
+  <div class="prog-track"><div class="prog" id="prog"></div></div>
+  <div class="btns">
+    <button id="prev" aria-label="Previous slide">‹</button>
+    <button id="next" aria-label="Next slide">›</button>
+  </div>
+</div>
+<div class="hint" id="hint">← → to navigate</div>
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var count = document.getElementById('count'), prog = document.getElementById('prog');
+  var i = 0;
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function fit(){
+    var s = Math.min(window.innerWidth / 1440, (window.innerHeight - 46) / 900);
+    stage.style.transform = 'translate(-50%, calc(-50% - 23px)) scale(' + s + ')';
+  }
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(el, k){ el.classList.toggle('active', k === i); });
+    count.textContent = pad(i + 1) + ' / ' + pad(slides.length);
+    prog.style.width = ((i + 1) / slides.length * 100) + '%';
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  document.getElementById('prev').addEventListener('click', function(){ show(i - 1); });
+  document.getElementById('next').addEventListener('click', function(){ show(i + 1); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(i + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  window.addEventListener('resize', fit);
+  setTimeout(function(){ document.getElementById('hint').style.opacity = 0; }, 4000);
+  fit();
+  var start = parseInt((location.hash || '#1').slice(1), 10);
+  show(isNaN(start) ? 0 : start - 1);
+})();
+</script>
+</body>
+</html>
